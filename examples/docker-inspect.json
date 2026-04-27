@@ -1,0 +1,109 @@
+[
+  {
+    "Id": "111111111111abcdef",
+    "Name": "/composedrift-web-1",
+    "Image": "sha256:runtime-nginx",
+    "RepoDigests": [],
+    "Config": {
+      "Image": "nginx:latest",
+      "Labels": {
+        "com.docker.compose.project": "composedrift",
+        "com.docker.compose.service": "web",
+        "com.docker.compose.config-hash": "example-web"
+      }
+    },
+    "HostConfig": {
+      "RestartPolicy": {
+        "Name": "always"
+      }
+    },
+    "NetworkSettings": {
+      "Ports": {
+        "80/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8081"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "web-data",
+        "Source": "/var/lib/docker/volumes/web-data/_data",
+        "Destination": "/usr/share/nginx/html"
+      }
+    ]
+  },
+  {
+    "Id": "222222222222abcdef",
+    "Name": "/composedrift-db-1",
+    "Image": "sha256:runtime-postgres",
+    "RepoDigests": [],
+    "Config": {
+      "Image": "postgres:15",
+      "Labels": {
+        "com.docker.compose.project": "composedrift",
+        "com.docker.compose.service": "db",
+        "com.docker.compose.config-hash": "example-db"
+      }
+    },
+    "HostConfig": {
+      "RestartPolicy": {
+        "Name": "unless-stopped"
+      }
+    },
+    "NetworkSettings": {
+      "Ports": {
+        "5432/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "5432"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "composedrift_db-data",
+        "Source": "/var/lib/docker/volumes/composedrift_db-data/_data",
+        "Destination": "/var/lib/postgresql/data"
+      }
+    ]
+  },
+  {
+    "Id": "333333333333abcdef",
+    "Name": "/adminer",
+    "Image": "sha256:runtime-adminer",
+    "RepoDigests": [],
+    "Config": {
+      "Image": "adminer:latest",
+      "Labels": {}
+    },
+    "HostConfig": {
+      "RestartPolicy": {
+        "Name": "no"
+      }
+    },
+    "NetworkSettings": {
+      "Ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "0.0.0.0",
+            "HostPort": "8080"
+          }
+        ]
+      }
+    },
+    "Mounts": [
+      {
+        "Type": "volume",
+        "Name": "legacy-db-data",
+        "Source": "/var/lib/docker/volumes/legacy-db-data/_data",
+        "Destination": "/var/lib/adminer"
+      }
+    ]
+  }
+]

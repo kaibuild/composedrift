@@ -1,0 +1,3 @@
+{"ID":"111111111111","Image":"nginx:latest","Names":"composedrift-web-1","Ports":"0.0.0.0:8081->80/tcp","Labels":"com.docker.compose.project=composedrift,com.docker.compose.service=web"}
+{"ID":"222222222222","Image":"postgres:15","Names":"composedrift-db-1","Ports":"0.0.0.0:5432->5432/tcp","Labels":"com.docker.compose.project=composedrift,com.docker.compose.service=db"}
+{"ID":"333333333333","Image":"adminer:latest","Names":"adminer","Ports":"0.0.0.0:8080->8080/tcp","Labels":""}

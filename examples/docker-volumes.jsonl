@@ -1,0 +1,5 @@
+{"Driver":"local","Name":"web-data","Mountpoint":"/var/lib/docker/volumes/web-data/_data","Labels":""}
+{"Driver":"local","Name":"composedrift_db-data","Mountpoint":"/var/lib/docker/volumes/composedrift_db-data/_data","Labels":"com.docker.compose.project=composedrift,com.docker.compose.volume=db-data"}
+{"Driver":"local","Name":"legacy-db-data","Mountpoint":"/var/lib/docker/volumes/legacy-db-data/_data","Labels":""}
+{"Driver":"local","Name":"old-nextcloud-data","Mountpoint":"/var/lib/docker/volumes/old-nextcloud-data/_data","Labels":""}
+{"Driver":"local","Name":"unused-volume","Mountpoint":"/var/lib/docker/volumes/unused-volume/_data","Labels":""}

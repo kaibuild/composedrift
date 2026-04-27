@@ -1,0 +1,26 @@
+services:
+  web:
+    image: nginx:1.25
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - web-data:/usr/share/nginx/html
+
+  db:
+    image: postgres:15
+    restart: unless-stopped
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  cache:
+    image: redis:7
+    restart: unless-stopped
+
+  worker:
+    image: ghcr.io/example/worker:1.0
+    restart: on-failure
+
+volumes:
+  web-data:
+  db-data:

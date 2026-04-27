@@ -1,0 +1,64 @@
+# Example only. Copy into .github/workflows/composedrift.yml if it fits your repo.
+name: ComposeDrift example
+
+on:
+  workflow_dispatch:
+
+jobs:
+  composedrift:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install ComposeDrift
+        run: npm ci
+
+      - name: Build ComposeDrift
+        run: npm run build
+
+      - name: Collect Docker runtime state
+        shell: bash
+        run: |
+          docker ps --format '{{json .}}' > docker-ps.jsonl
+          if [ -n "$(docker ps -q)" ]; then
+            docker inspect $(docker ps -q) > docker-inspect.json
+          else
+            echo "[]" > docker-inspect.json
+          fi
+          docker volume ls --format '{{json .}}' > docker-volumes.jsonl
+
+      - name: Run ComposeDrift Markdown report
+        run: |
+          node dist/cli.js scan \
+            --compose ./docker-compose.yml \
+            --docker-ps ./docker-ps.jsonl \
+            --docker-inspect ./docker-inspect.json \
+            --docker-volumes ./docker-volumes.jsonl \
+            --format markdown \
+            --fail-on high > composedrift-report.md
+
+      - name: Run ComposeDrift JSON report
+        if: always()
+        run: |
+          node dist/cli.js scan \
+            --compose ./docker-compose.yml \
+            --docker-ps ./docker-ps.jsonl \
+            --docker-inspect ./docker-inspect.json \
+            --docker-volumes ./docker-volumes.jsonl \
+            --format json > composedrift-report.json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: composedrift-reports
+          path: |
+            composedrift-report.md
+            composedrift-report.json
