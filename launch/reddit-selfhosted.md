@@ -1,6 +1,6 @@
 # I built an open-source runtime drift detector for self-hosted Docker Compose stacks
 
-GitHub: https://github.com/kozinkaihatusya/composedrift
+GitHub: https://github.com/kaibuild/composedrift
 
 I built ComposeDrift because I kept seeing the same problem in self-hosted setups: `docker-compose.yml` says one thing, but the server has a slightly different reality after months of manual fixes, experiments, old containers, and forgotten volumes.
 

@@ -52,4 +52,4 @@ It is not a full security audit. It is a lightweight drift review tool.
 
 Future ideas include HTML reports, SARIF output, baseline/diff mode, GitHub Actions integration, scheduled scans, Docker context support, remote host support, and a possible hosted SelfHostGuard dashboard.
 
-GitHub link: https://github.com/kozinkaihatusya/composedrift
+GitHub link: https://github.com/kaibuild/composedrift

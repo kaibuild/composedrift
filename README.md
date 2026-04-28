@@ -230,9 +230,9 @@ A hosted SelfHostGuard dashboard may come later for teams that want:
 - multi-stack monitoring
 - team reports
 
-If you want early access, open an [Early Access Request](https://github.com/kozinkaihatusya/composedrift/issues/new?template=early_access_request.md).
+If you want early access, open an [Early Access Request](https://github.com/kaibuild/composedrift/issues/new?template=early_access_request.md).
 
-If you need help reviewing your self-hosted runtime drift, Docker cleanup, or Compose source-of-truth setup, open a [Setup Review Request](https://github.com/kozinkaihatusya/composedrift/issues/new?template=setup_review_request.md).
+If you need help reviewing your self-hosted runtime drift, Docker cleanup, or Compose source-of-truth setup, open a [Setup Review Request](https://github.com/kaibuild/composedrift/issues/new?template=setup_review_request.md).
 
 No hosted dashboard is available yet, and support is not guaranteed.
 

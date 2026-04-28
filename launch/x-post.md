@@ -4,4 +4,4 @@ It compares docker-compose.yml with exported Docker runtime state and reports or
 
 Runs locally. Read-only MVP.
 
-https://github.com/kozinkaihatusya/composedrift
+https://github.com/kaibuild/composedrift

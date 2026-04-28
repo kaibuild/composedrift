@@ -48,4 +48,4 @@ The MVP runs locally, reads exported files only, does not access the Docker sock
 
 Possible next steps include HTML reports, SARIF output, GitHub Actions integration, baseline/diff mode, scheduled scans, Docker context support, remote host support, and a hosted SelfHostGuard dashboard.
 
-GitHub link: https://github.com/kozinkaihatusya/composedrift
+GitHub link: https://github.com/kaibuild/composedrift

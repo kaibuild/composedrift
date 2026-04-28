@@ -14,4 +14,4 @@ ComposeDrift compares the Compose file with exported Docker runtime state and re
 
 The MVP runs locally, reads exported files only, does not access the Docker socket, and does not modify containers or volumes.
 
-GitHub: https://github.com/kozinkaihatusya/composedrift
+GitHub: https://github.com/kaibuild/composedrift

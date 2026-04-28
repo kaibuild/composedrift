@@ -84,4 +84,4 @@ Possible future work:
 
 For now, the goal is to make runtime drift visible without adding another service to run.
 
-GitHub link: https://github.com/kozinkaihatusya/composedrift
+GitHub link: https://github.com/kaibuild/composedrift

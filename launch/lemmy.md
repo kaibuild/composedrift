@@ -1,6 +1,6 @@
 # ComposeDrift - open-source runtime drift detector for Docker Compose
 
-GitHub: https://github.com/kozinkaihatusya/composedrift
+GitHub: https://github.com/kaibuild/composedrift
 
 I built ComposeDrift for self-hosted Docker Compose stacks where the Compose file and the running Docker state may have drifted over time.
 

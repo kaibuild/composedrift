@@ -1,6 +1,6 @@
 # Show HN: ComposeDrift - open-source runtime drift detector for Docker Compose
 
-GitHub: https://github.com/kozinkaihatusya/composedrift
+GitHub: https://github.com/kaibuild/composedrift
 
 I built ComposeDrift for self-hosters who run Docker Compose stacks for months or years and eventually wonder whether `docker-compose.yml` still matches what is actually running.
 
